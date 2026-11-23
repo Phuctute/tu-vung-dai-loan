@@ -1,16 +1,20 @@
-const CACHE_VERSION = 'v3.9.2';
+const CACHE_VERSION = 'v3.9.3';
 const CACHE_NAME = `phuc-vql-${CACHE_VERSION}`;
 
 const urlsToCache = [
   './',
   './index.html',
   './manifest.json',
-  './assets/style.css?v=388',
-  './assets/app.js?v=392',
+  './assets/style.css?v=393',
+  './assets/app.js?v=393',
+  './assets/default-data.js?v=393',
+  './assets/fonts/DFKai-SB.woff2',
   './logo.jpg',
   './apple-touch-icon-v6.png',
   './app-icon-192-v6.png',
-  './app-icon-512-v6.png'
+  './app-icon-512-v6.png',
+  './app-icon-maskable-192.png',
+  './app-icon-maskable-512.png'
 ];
 
 // Install - cache resources

@@ -1,7 +1,30 @@
 
 
-// ── Splash dismiss ──
-setTimeout(()=>{let s=document.getElementById('splash');if(s){s.style.opacity='0';setTimeout(()=>s.remove(),400);}},1100);
+// ── Splash dismiss (Zero-Flash & Smart Theme Transition) ──
+(function() {
+  function dismissSplash() {
+    const s = document.getElementById('splash');
+    if (!s || s.classList.contains('is-hiding')) return;
+    s.classList.add('is-hiding');
+    try {
+      const isDark = document.body && document.body.classList.contains('dark');
+      const targetTheme = isDark ? '#000000' : '#f5f3f0';
+      document.documentElement.style.backgroundColor = targetTheme;
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', targetTheme);
+    } catch(e) {}
+    setTimeout(() => {
+      s.classList.add('is-hidden');
+      if (s.parentNode) s.remove();
+    }, 450);
+  }
+  if (document.readyState === 'complete') {
+    setTimeout(dismissSplash, 650);
+  } else {
+    window.addEventListener('load', () => setTimeout(dismissSplash, 350));
+    setTimeout(dismissSplash, 1600);
+  }
+})();
 // ── Data ──
 let female=true,selectMode=false,arrangeMode=false,arrangeItems=[],_findMode=false,_bookmarkFilter=false;let selected=new Set();let searchTerm='';let saveTimer=null;
 let _rangeAnchor=null,_rangeSelect=false,_rangeShown=null;
@@ -2204,7 +2227,7 @@ if('serviceWorker' in navigator){
     });
   });
   // Register new SW
-  navigator.serviceWorker.register('/sw.js?v=392').then(reg=>{
+  navigator.serviceWorker.register('/sw.js?v=393').then(reg=>{
     reg.update();
     reg.addEventListener('updatefound',()=>{
       const newWorker=reg.installing;
