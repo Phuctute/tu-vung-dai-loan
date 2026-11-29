@@ -2227,7 +2227,7 @@ if('serviceWorker' in navigator){
     });
   });
   // Register new SW
-  navigator.serviceWorker.register('/sw.js?v=394').then(reg=>{
+  navigator.serviceWorker.register('/sw.js?v=395').then(reg=>{
     reg.update();
     reg.addEventListener('updatefound',()=>{
       const newWorker=reg.installing;

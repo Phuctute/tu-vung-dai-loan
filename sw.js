@@ -1,13 +1,13 @@
-const CACHE_VERSION = 'v3.9.4';
+const CACHE_VERSION = 'v3.9.5';
 const CACHE_NAME = `phuc-vql-${CACHE_VERSION}`;
 
 const urlsToCache = [
   './',
   './index.html',
   './manifest.json',
-  './assets/style.css?v=394',
-  './assets/app.js?v=394',
-  './assets/default-data.js?v=394',
+  './assets/style.css?v=395',
+  './assets/app.js?v=395',
+  './assets/default-data.js?v=395',
   './assets/fonts/DFKai-SB.woff2',
   './logo.jpg',
   './apple-touch-icon-v6.png',
@@ -21,7 +21,7 @@ const urlsToCache = [
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(urlsToCache))
+      .then(cache => cache.addAll(urlsToCache.map(u => new Request(u, {cache: 'reload'}))))
       .then(() => self.skipWaiting())
   );
 });
